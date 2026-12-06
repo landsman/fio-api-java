@@ -61,14 +61,18 @@ subprojects {
         tasks.withType<Javadoc>().configureEach {
             // An @param per record component would only repeat its name; broken links still fail.
             (options as StandardJavadocDocletOptions).addStringOption("Xdoclint:all,-missing", "-quiet")
+            // JDK 23+ bundles about 4 MB of DejaVu fonts into every javadoc jar, which counts against Central's monthly
+            // release size; the browser's own fonts read the same.
+            (options as StandardJavadocDocletOptions).addBooleanOption("-no-fonts", true)
         }
 
         // Published to Maven Central through the Central Portal; .docs/development.md says how a release is cut.
         apply(plugin = "com.vanniktech.maven.publish")
         configure<MavenPublishBaseExtension> {
-            // Released as soon as the Portal has validated it: the tag was the decision. The job waits until Central
-            // has published it, so a refused or stuck deployment fails the release run, and no webhook is needed.
-            publishToMavenCentral(automaticRelease = true, validateDeployment = DeploymentValidation.PUBLISHED)
+            // Released as soon as the Portal has validated it: the tag was the decision. The job waits for that
+            // validation, so a refused deployment fails the release run and no webhook is needed. Not for PUBLISHED:
+            // publishing once took Central over the plugin's 15 minutes and turned a good release red.
+            publishToMavenCentral(automaticRelease = true, validateDeployment = DeploymentValidation.VALIDATED)
             // Central refuses unsigned artifacts. The key comes from the environment (.docs/development.md);
             // without one, publishToMavenLocal still works, unsigned.
             if (providers.gradleProperty("signingInMemoryKey").isPresent) {
