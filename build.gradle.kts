@@ -61,6 +61,9 @@ subprojects {
         tasks.withType<Javadoc>().configureEach {
             // An @param per record component would only repeat its name; broken links still fail.
             (options as StandardJavadocDocletOptions).addStringOption("Xdoclint:all,-missing", "-quiet")
+            // JDK 23+ bundles about 4 MB of DejaVu fonts into every javadoc jar, which counts against Central's monthly
+            // release size; the browser's own fonts read the same.
+            (options as StandardJavadocDocletOptions).addBooleanOption("-no-fonts", true)
         }
 
         // Published to Maven Central through the Central Portal; .docs/development.md says how a release is cut.
