@@ -4,7 +4,7 @@ import net.ltgt.gradle.errorprone.CheckSeverity
 import net.ltgt.gradle.errorprone.errorprone
 
 plugins {
-    id("com.diffplug.spotless") version "8.11.0"
+    id("com.diffplug.spotless") version "8.12.0"
     id("com.autonomousapps.dependency-analysis") version "3.20.4"
     id("net.ltgt.errorprone") version "5.2.0" apply false
     id("com.vanniktech.maven.publish") version "0.37.0" apply false
