@@ -10,7 +10,7 @@ dependencies {
     // No Jackson type leaves the library, and databind and core of the two majors live in different packages,
     // so a caller on Jackson 2 keeps it. jackson-annotations is shared with Jackson 2; see README.md.
     // The BOM keeps databind and core on one version; core is named because JacksonException lives there.
-    implementation(platform("tools.jackson:jackson-bom:3.3.0"))
+    implementation(platform("tools.jackson:jackson-bom:3.3.1"))
     implementation("tools.jackson.core:jackson-databind")
     implementation("tools.jackson.core:jackson-core")
 
